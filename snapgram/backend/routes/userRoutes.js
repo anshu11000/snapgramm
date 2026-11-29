@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { protect } from "../middleware/auth.js";
+import { searchUsers, getProfile, updateProfile, toggleFollow, getSavedPosts, toggleCloseFriend, getCloseFriends } from "../controllers/userController.js";
+const router = Router();
+router.use(protect);
+router.get("/search", searchUsers);
+router.get("/saved", getSavedPosts);
+router.get("/close-friends", getCloseFriends);
+router.put("/profile", updateProfile);
+router.post("/:id/follow", toggleFollow);
+router.post("/:id/close-friend", toggleCloseFriend);
+router.get("/:username", getProfile);
+export default router;

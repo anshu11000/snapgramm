@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { protect, adminOnly } from "../middleware/auth.js";
+import { stats, listUsers, listPosts, removeUser } from "../controllers/adminController.js";
+const router = Router();
+router.use(protect, adminOnly);
+router.get("/stats", stats);
+router.get("/users", listUsers);
+router.get("/posts", listPosts);
+router.delete("/users/:id", removeUser);
+export default router;
